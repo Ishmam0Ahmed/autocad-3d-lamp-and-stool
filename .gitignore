@@ -1,0 +1,11 @@
+# AutoCAD backup, lock and log files
+*.bak
+*.dwl
+*.dwl2
+*.sv$
+*.ac$
+plot.log
+
+# OS
+.DS_Store
+Thumbs.db
