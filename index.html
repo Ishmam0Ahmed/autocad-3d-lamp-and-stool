@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Lamp and Stool in AutoCAD, by Ishmam Ahmed and Hasnat Abdullah</title>
+  <meta name="description" content="A table lamp and a wooden stool built as 3D solids in AutoCAD from dimensioned specifications: extrude, revolve, Boolean operations, ROTATE3D and rendering. CSE200 project.">
+  <meta name="author" content="Ishmam Ahmed, Hasnat Abdullah">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d1a'/%3E%3Cpath d='M9 9h14l-2 4H11zM12 13l-2 11m10-11 2 11' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+  <style>
+    :root { --page: #f7f6f4; --ink: #1b1714; --muted: #625a53; --walnut: #6b2d1a; --rule: #e0dbd5; --surface: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 "Archivo", system-ui, sans-serif; }
+    a { color: var(--walnut); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--walnut); outline-offset: 2px; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1120px; margin: 0 auto; padding: 1rem 1.5rem; font-size: 0.95rem; }
+    .brand { font-weight: 800; font-stretch: 112%; }
+    .top nav { display: flex; gap: 1.4rem; flex-wrap: wrap; color: var(--muted); }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: center; margin-top: 1.5rem; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1; font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; margin: 0 0 1rem; text-transform: none; }
+    .hero p { color: var(--muted); font-size: 1.08rem; margin: 0 0 1rem; }
+    .render { margin: 0; background: #fff; border-radius: 14px; border: 1px solid var(--rule); overflow: hidden; }
+    .render img { width: 100%; height: auto; display: block; }
+    .render figcaption { font-size: 0.85rem; color: var(--muted); padding: 0.6rem 0.9rem; border-top: 1px solid var(--rule); }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+    .btn { display: inline-block; font: 600 0.95rem "Archivo", sans-serif; color: #fff; background: var(--walnut); border: 2px solid var(--walnut); border-radius: 6px; padding: 0.5rem 1rem; text-decoration: none; }
+    .btn:hover { background: #551f10; border-color: #551f10; }
+    .btn.outline { background: transparent; color: var(--walnut); }
+    .btn.outline:hover { background: #efe7e2; }
+    section { margin-top: 4rem; }
+    h2 { font-size: 1.8rem; font-stretch: 80%; font-weight: 800; margin: 0 0 0.5rem; line-height: 1.1; }
+    .lede { color: var(--muted); max-width: 46rem; margin: 0 0 1.5rem; }
+    .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .part { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 1.3rem 1.4rem; }
+    .part h3 { font-size: 1.3rem; font-stretch: 85%; margin: 0 0 0.8rem; }
+    .part h4 { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin: 1.2rem 0 0.4rem; }
+    dl.dims { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.2rem; margin: 0; font-size: 0.95rem; }
+    dl.dims dt { color: var(--muted); }
+    dl.dims dd { margin: 0; font-variant-numeric: tabular-nums; }
+    ol.steps { margin: 0; padding-left: 1.2rem; }
+    ol.steps li { margin-bottom: 0.45rem; }
+    code { font: 600 0.85em ui-monospace, "SF Mono", Menlo, monospace; background: #f1ece8; color: var(--walnut); padding: 0.05em 0.35em; border-radius: 4px; }
+    .commands { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+    .commands li { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.55rem 0.8rem; font-size: 0.9rem; }
+    .commands b { display: block; font: 600 0.95rem ui-monospace, "SF Mono", Menlo, monospace; color: var(--walnut); }
+    .commands span { color: var(--muted); }
+    .report { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.5rem; align-items: start; }
+    .report iframe { width: 100%; height: 760px; border: 1px solid var(--rule); border-radius: 14px; background: #fff; }
+    .viewer { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem 1.3rem; }
+    .viewer h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .viewer ol { padding-left: 1.2rem; margin: 0 0 1rem; color: var(--muted); }
+    .foot { max-width: 1120px; margin: 0 auto; padding: 1.5rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 860px) {
+      .hero, .parts, .report { grid-template-columns: 1fr; }
+      .report iframe { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">3D Lamp and Stool</span>
+    <nav>
+      <span>By <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a> and Hasnat Abdullah</span>
+      <a href="https://github.com/Ishmam0Ahmed/autocad-3d-lamp-and-stool">Source files</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>A lamp and a stool, built as solids in AutoCAD.</h1>
+        <p>For CSE200 Computer Aided Engineering Drawing, we modelled two pieces of furniture from dimensioned specifications. Every part started as a 2D profile and became a 3D solid through extrusion, revolution and Boolean operations, then got wood and fabric materials for the final render.</p>
+        <div class="btns">
+          <a class="btn" href="model/Lamp_and_Stool.dwg" download>Download the DWG model</a>
+          <a class="btn outline" href="docs/CSE200_Project_Report.pdf">Read the report (PDF)</a>
+        </div>
+      </div>
+      <figure class="render">
+        <a href="assets/lamp_and_stool_render.jpg"><img src="assets/lamp_and_stool_render.jpg" alt="Rendered AutoCAD model: a table lamp with a dark fabric shade and turned wooden stem beside a wooden stool with a round top and tapered legs"></a>
+        <figcaption>The final render, with fabric on the lampshade and wood on the stem, base and stool.</figcaption>
+      </figure>
+    </div>
+
+    <section aria-labelledby="parts-title">
+      <h2 id="parts-title">Built to the specification</h2>
+      <p class="lede">All sizes are in drawing units, as given in the brief.</p>
+      <div class="parts">
+        <article class="part">
+          <h3>Table lamp</h3>
+          <dl class="dims">
+            <dt>Total height</dt><dd>190</dd>
+            <dt>Base</dt><dd>Ø100, 15 thick, R20 curved edges</dd>
+            <dt>Stem</dt><dd>R15 rounded sections, 95-high central section</dd>
+            <dt>Shade</dt><dd>75 high, widths 60 and 80, 60° sides, 10-unit wall</dd>
+          </dl>
+          <h4>How it was built</h4>
+          <ol class="steps">
+            <li>Draw a Ø100 circle and <code>EXTRUDE</code> it 15 units for the base.</li>
+            <li>Combine two overlapping R15 circles with a vertical rectangle, make it a <code>REGION</code> and extrude the stem.</li>
+            <li>Draw the shade's trapezoid with <code>LINE</code>, <code>OFFSET</code> it 10 units for the wall, and <code>REVOLVE</code> it into a hollow shade.</li>
+          </ol>
+        </article>
+        <article class="part">
+          <h3>Stool</h3>
+          <dl class="dims">
+            <dt>Top</dt><dd>Radius 146.7, cross-shaped cut-out with 30 × 30 arms</dd>
+            <dt>Legs</dt><dd>360 high, 84° from horizontal</dd>
+            <dt>Leg taper</dt><dd>60 thick at the foot, narrowing upwards</dd>
+            <dt>Leg cut-out</dt><dd>100 wide, 56.7 deep</dd>
+          </dl>
+          <h4>How it was built</h4>
+          <ol class="steps">
+            <li>Draw an R146.7 circle, <code>SUBTRACT</code> two crossing rectangles to cut the cross, then extrude the top.</li>
+            <li>Draw the tapered leg profile and <code>EXTRUDE</code> it into a solid.</li>
+            <li>Tilt each leg to 84° with <code>ROTATE3D</code>, place them symmetrically and <code>UNION</code> everything.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="cmd-title">
+      <h2 id="cmd-title">The AutoCAD toolkit used</h2>
+      <ul class="commands">
+        <li><b>REGION</b><span>Closed 2D profiles</span></li>
+        <li><b>EXTRUDE</b><span>Profile to solid</span></li>
+        <li><b>REVOLVE</b><span>Lathe-turned shapes</span></li>
+        <li><b>OFFSET</b><span>Wall thickness</span></li>
+        <li><b>SUBTRACT</b><span>Cut-outs</span></li>
+        <li><b>UNION</b><span>Joining parts</span></li>
+        <li><b>ROTATE3D</b><span>Angling the legs</span></li>
+        <li><b>MATERIALS</b><span>Wood and fabric</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="report-title">
+      <h2 id="report-title">The project report</h2>
+      <div class="report">
+        <iframe src="docs/CSE200_Project_Report.pdf" title="CSE200 project report (PDF)" loading="lazy"></iframe>
+        <aside class="viewer">
+          <h3>See the model in 3D without AutoCAD</h3>
+          <ol>
+            <li>Download <a href="model/Lamp_and_Stool.dwg" download>Lamp_and_Stool.dwg</a>.</li>
+            <li>Open the free <a href="https://viewer.autodesk.com/">Autodesk Viewer</a> in your browser and upload the file.</li>
+            <li>Drag to orbit around both models.</li>
+          </ol>
+          <p>The file is in AutoCAD 2018 format, so it also opens in AutoCAD 2018 or later and in Autodesk's free DWG TrueView.</p>
+          <p><a href="docs/CSE200_Project_Report.pdf">Open the report in a new tab</a> if it doesn't show here.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>CSE200 Computer Aided Engineering Drawing, East West University, Fall 2024. Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a> and Hasnat Abdullah, 50% each. Shared under CC BY 4.0.</p>
+  </footer>
+</body>
+</html>

@@ -7,6 +7,8 @@
 
 A table lamp and a wooden stool, built as 3D solids in AutoCAD from dimensioned specifications, assembled, and rendered with materials. Course project for **CSE200 Computer Aided Engineering Drawing** at East West University (Fall 2024).
 
+### ▶️ [View the project page](https://ishmam0ahmed.github.io/autocad-3d-lamp-and-stool/)
+
 <p align="center">
   <img src="assets/lamp_and_stool_render.jpg" width="85%" alt="Rendered AutoCAD model of a table lamp with a dark fabric shade and turned wooden stem, next to a wooden stool with a round top and tapered legs"/>
   <br><sub>Final render from AutoCAD, with fabric and wood materials applied.</sub>
@@ -69,6 +71,7 @@ autocad-3d-lamp-and-stool/
 │   └── CSE200_Project_Report.pdf   # project report: dimensions and construction steps
 ├── assets/
 │   └── lamp_and_stool_render.jpg   # rendered image used above
+├── index.html                      # project page (GitHub Pages)
 ├── LICENSE
 └── README.md
 ```
